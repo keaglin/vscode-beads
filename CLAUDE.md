@@ -80,7 +80,7 @@ VS Code extension for managing [Beads](https://github.com/steveyegge/beads) issu
 ## Status/Priority Mapping
 
 CLI status values are normalized: `in-progress`/`active` → `in_progress`, `completed` → `done`, etc.
-Priority is 0-4 where 0 = Critical (P0), 4 = None (P4).
+Priority is 1-4 where 1 = High (P1), 4 = None (P4).
 
 ## Beads
 

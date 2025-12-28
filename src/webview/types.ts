@@ -8,7 +8,7 @@
 // These match beads canonical statuses: open, in_progress, blocked, closed
 export type BeadStatus = "open" | "in_progress" | "blocked" | "closed";
 
-export type BeadPriority = 0 | 1 | 2 | 3 | 4;
+export type BeadPriority = 1 | 2 | 3 | 4;
 
 // Dependency relationship types
 export type DependencyType = "blocks" | "parent-child" | "related" | "discovered-from";
@@ -111,7 +111,6 @@ export type WebviewMessage =
 
 // Human-readable labels
 export const PRIORITY_LABELS: Record<BeadPriority, string> = {
-  0: "critical",
   1: "high",
   2: "medium",
   3: "low",
@@ -126,7 +125,6 @@ export const STATUS_LABELS: Record<BeadStatus, string> = {
 };
 
 export const PRIORITY_COLORS: Record<BeadPriority, string> = {
-  0: "#ff4444", // Critical - red
   1: "#ff8800", // High - orange
   2: "#ffcc00", // Medium - yellow
   3: "#44aa44", // Low - green
@@ -134,7 +132,6 @@ export const PRIORITY_COLORS: Record<BeadPriority, string> = {
 };
 
 export const PRIORITY_TEXT_COLORS: Record<BeadPriority, string> = {
-  0: "#ffffff", // white on red
   1: "#ffffff", // white on orange
   2: "#1a1a1a", // dark on yellow
   3: "#ffffff", // white on green

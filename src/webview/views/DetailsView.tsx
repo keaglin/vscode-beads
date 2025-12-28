@@ -122,7 +122,7 @@ function sortDependencies(deps: BeadDependency[]): BeadDependency[] {
     if (aStatusOrder !== bStatusOrder) {
       return aStatusOrder - bStatusOrder;
     }
-    // Secondary: priority (P0 first, P4 last)
+    // Secondary: priority (P1 first, P4 last)
     const aPriority = a.priority ?? 4;
     const bPriority = b.priority ?? 4;
     return aPriority - bPriority;
@@ -154,7 +154,7 @@ const STATUS_OPTIONS: ColoredSelectOption<BeadStatus>[] = (Object.keys(STATUS_LA
   color: STATUS_COLORS[s],
 }));
 
-const PRIORITY_OPTIONS: ColoredSelectOption<BeadPriority>[] = ([0, 1, 2, 3, 4] as BeadPriority[]).map((p) => ({
+const PRIORITY_OPTIONS: ColoredSelectOption<BeadPriority>[] = ([1, 2, 3, 4] as BeadPriority[]).map((p) => ({
   value: p,
   label: `P${p}`,
   color: PRIORITY_COLORS[p],

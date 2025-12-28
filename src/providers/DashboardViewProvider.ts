@@ -38,7 +38,7 @@ export class DashboardViewProvider extends BaseViewProvider {
             blocked: 0,
             closed: 0,
           },
-          byPriority: { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 },
+          byPriority: { 1: 0, 2: 0, 3: 0, 4: 0 },
           readyCount: 0,
           blockedCount: 0,
           inProgressCount: 0,
@@ -65,7 +65,6 @@ export class DashboardViewProvider extends BaseViewProvider {
       };
 
       const byPriority: Record<BeadPriority, number> = {
-        0: 0,
         1: 0,
         2: 0,
         3: 0,

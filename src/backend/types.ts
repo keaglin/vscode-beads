@@ -12,20 +12,19 @@
  * - anything else -> throws error
  *
  * Priority Mapping:
- * - Beads uses 0-4 where 0 is highest priority (P0/Critical)
- * - 0: Critical/P0, 1: High/P1, 2: Medium/P2, 3: Low/P3, 4: None/P4
+ * - Beads uses 1-4 where 1 is highest priority (P1/High)
+ * - 1: High/P1, 2: Medium/P2, 3: Low/P3, 4: None/P4
  */
 
 // Bead status values used in the UI
 // Matches beads canonical statuses: open, in_progress, blocked, closed
 export type BeadStatus = "open" | "in_progress" | "blocked" | "closed";
 
-// Priority levels (0 = highest/critical, 4 = lowest/none)
-export type BeadPriority = 0 | 1 | 2 | 3 | 4;
+// Priority levels (1 = highest/high, 4 = lowest/none)
+export type BeadPriority = 1 | 2 | 3 | 4;
 
 // Human-readable priority labels
 export const PRIORITY_LABELS: Record<BeadPriority, string> = {
-  0: "Critical",
   1: "High",
   2: "Medium",
   3: "Low",
@@ -245,6 +244,7 @@ export function normalizeStatus(status: string | undefined): BeadStatus | null {
 
 /**
  * Normalizes a priority value from Beads CLI to internal BeadPriority
+ * Valid priorities are 1-4 (P1=High, P2=Medium, P3=Low, P4=None)
  */
 export function normalizePriority(
   priority: number | string | undefined
@@ -254,7 +254,7 @@ export function normalizePriority(
   }
   const num =
     typeof priority === "string" ? parseInt(priority, 10) : priority;
-  if (isNaN(num) || num < 0) {
+  if (isNaN(num) || num < 1) {
     return 4;
   }
   if (num > 4) {

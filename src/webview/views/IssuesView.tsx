@@ -685,7 +685,7 @@ export function IssuesView({
 
             {filterMenuOpen === "priority" && (
               <div className="filter-menu">
-                {([0, 1, 2, 3, 4] as BeadPriority[])
+                {([1, 2, 3, 4] as BeadPriority[])
                   .filter((p) => !priorityFilter.includes(p))
                   .map((priority) => {
                     const count = priorityFacets.get(priority) ?? 0;

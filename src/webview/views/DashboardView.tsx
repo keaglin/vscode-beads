@@ -139,7 +139,7 @@ export function DashboardView({
         <h3>By Priority</h3>
         <div className="breakdown-bars">
           {summary &&
-            ([0, 1, 2, 3, 4] as BeadPriority[]).map((priority) => {
+            ([1, 2, 3, 4] as BeadPriority[]).map((priority) => {
               const count = summary.byPriority[priority];
               const percentage =
                 summary.total > 0 ? (count / summary.total) * 100 : 0;
